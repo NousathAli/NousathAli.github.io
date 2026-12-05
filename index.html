@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nousath Ali Portfolio</title>
+<meta name="description" content="Nousath Ali, IT Infrastructure & ELV Engineer in Dubai: networks, CCTV, POS and branch rollouts across 60+ sites, plus the apps I build.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nousath Ali, IT Infrastructure & ELV Engineer">
+<meta property="og:description" content="Networks, CCTV, POS and branch rollouts across 60+ sites in the UAE, plus the apps I build.">
+<meta property="og:url" content="https://nousathali.github.io/">
+<meta property="og:image" content="https://nousathali.github.io/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal site, calm and confident, an engineer's handover document made beautiful
+   IDEA a metro diagram: 14 years of career as one line, each employer a station, skills as branch lines
+   PICTURE a wide SVG route map from 2012 India to 2026 Dubai, stations with years, the current one pulsing
+   COLOUR white ground, black ink, line colours red, blue, amber, green; night #0e1116
+   TYPE Figtree 800 for display, Figtree 400/600 for text
+   LAYOUT name and title across the top, route map full width beneath, then figures, skills, work, projects, contact; phone stacks and the map turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0d0f12,#eef1f5);--mute:light-dark(#4a515c,#a7b0bd);--line:light-dark(#e3e6ea,#262c35);--soft:light-dark(#f4f6f8,#161b22);--red:#e6261f;--blue:light-dark(#0a5cff,#4c8dff);--amber:#ffb400;--green:light-dark(#00a05a,#25c27a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+.logo{font-weight:800;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:14px;border-radius:50%;border:4px solid var(--red);display:inline-block}
+nav a:not(.logo){text-decoration:none;color:var(--mute);font-weight:500;padding:8px 0}
+nav a:not(.logo):hover{color:var(--ink)}
+.hero{padding-bottom:0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.who{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px)}
+.face{width:clamp(88px,10vw,132px);height:clamp(88px,10vw,132px);border-radius:50%;object-fit:cover;object-position:50% 25%;flex:none;border:5px solid var(--bg);box-shadow:0 0 0 4px var(--red)}
+.hero h1{font-size:clamp(46px,7.4vw,88px);font-weight:800}
+.role{font-size:clamp(19px,2vw,24px);font-weight:600;margin-top:14px}
+.lede{color:var(--mute);font-size:17px;max-width:62ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,nav a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.map{margin-top:clamp(28px,4vw,48px);position:relative;height:clamp(300px,30vw,360px)}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map text{font-family:Figtree,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figs div{padding:22px 18px;border-left:1px solid var(--line)}
+.figs div:first-child{border-left:0;padding-left:0}
+.figs b{display:block;font-size:clamp(34px,4vw,52px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.figs span{color:var(--mute);font-size:15px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px 48px;align-items:end;margin-bottom:34px}
+.sec-head p{color:var(--mute);font-size:17px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sk{background:var(--soft);border-radius:14px;padding:22px;border-top:6px solid var(--c)}
+.sk h3{margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;padding:5px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.work{background:var(--soft)}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 40px;padding:28px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0}
+.when{font-weight:600;white-space:nowrap}
+.where{color:var(--mute);font-size:15px;display:flex;align-items:center;gap:8px;margin-top:4px}
+.where i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.job h3{font-size:22px}
+.org{font-weight:600;color:var(--c2,var(--mute));margin:4px 0 12px}
+.job ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.job li::marker{color:var(--c)}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pj{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.pj svg{display:block;width:100%;height:150px;background:var(--soft)}
+.pj div{padding:20px 22px 24px}
+.pj p{color:var(--mute);margin-top:8px}
+.stack-tag{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:var(--ink);padding:4px 11px;border-radius:999px;background:var(--soft)}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.edu div{padding:20px 0;border-top:3px solid var(--ink)}
+.edu p{color:var(--mute);margin-top:6px}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+.contact h2{font-size:clamp(34px,5vw,60px)}
+.contact p{opacity:.75;margin-top:14px;font-size:17px}
+.rows{display:grid;gap:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:12px;background:color-mix(in srgb,var(--bg) 9%,transparent);text-decoration:none}
+.row small{opacity:.7;display:block;font-size:13px}
+.row strong{font-weight:600;overflow-wrap:anywhere}
+.row button{font:600 14px Figtree,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
+footer{background:var(--ink);color:var(--bg);opacity:.92;border-top:1px solid color-mix(in srgb,var(--bg) 15%,transparent)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:18px max(5vw,16px);font-size:14px;opacity:.7}
+@keyframes pulse{0%{r:11;opacity:.55}100%{r:26;opacity:0}}
+.ping{animation:pulse 2s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.ping{animation:none;opacity:0}html{scroll-behavior:auto}}
+@media(max-width:900px){.hero-top,.sec-head,.contact .wrap{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.edu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0;padding-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}.job{grid-template-columns:minmax(0,1fr)}.projects{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.skills{grid-template-columns:minmax(0,1fr)}.map{height:520px}nav .links{width:100%;display:flex;gap:18px;overflow-x:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>Nousath Ali</a>
+  <span class="links" style="display:contents">
+    <a href="#skills">Skills</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </span>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="hero-top">
+    <div class="who">
+      <img class="face" src="photo.jpg" alt="Nousath Ali" width="132" height="132">
+      <div><h1>Nousath Ali</h1>
+      <p class="role">IT Infrastructure &amp; ELV Engineer, Dubai</p></div>
+    </div>
+    <div>
+      <p class="lede">I keep multi-site businesses running: networks, CCTV, POS and everything in between. Fourteen years across the UAE, Malaysia and India, from fiber in the street to the rack in the back office.</p>
+      <div class="cta"><a class="btn solid" href="#contact">Get in touch</a><a class="btn" href="#work">See my work</a></div>
+    </div>
+  </div>
+  <div class="map" aria-label="Career route map from 2012 to today"><svg id="route" role="img"></svg></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="figs">
+    <div><b>14 yrs</b><span>in IT, telecom and ELV</span></div>
+    <div><b>60+</b><span>restaurant branches supported in the UAE</span></div>
+    <div><b>20+</b><span>branch openings and renovations delivered</span></div>
+    <div><b>9 yrs</b><span>fiber and network field work at Etisalat</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <div class="sec-head"><h2>What I work with</h2><p>Hands-on across the whole branch stack, plus the apps I build myself to make IT operations visible and measurable.</p></div>
+  <div class="skills" id="skillGrid"></div>
+</div></section>
+
+<section class="band work" id="work"><div class="wrap">
+  <div class="sec-head"><h2>Experience</h2><p>Every station on the line, from first-level support in Tamil Nadu to owning branch technology for a 60-site restaurant group.</p></div>
+  <div id="jobs"></div>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+  <div class="sec-head"><h2>Things I've built</h2><p>Internal tools and home-lab work, done to solve real problems at work and at home.</p></div>
+  <div class="projects" id="pj"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="edu">
+    <div><h3>Hands-on MikroTik</h3><p>Working knowledge of MikroTik RouterOS routers, gained on the job</p></div>
+    <div><h3>Bachelor of Computer Applications</h3><p>Jamal Mohamed College, Tiruchirappalli (Bharathidasan University) · 2009 to 2012</p></div>
+    <div><h3>UAE driving licence</h3><p>On site across all seven emirates</p></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's talk networks, CCTV or branch tech.</h2>
+    <p>Always happy to connect with IT, ELV, facilities and project people across the UAE.</p>
+  </div>
+  <div class="rows">
+    <a class="row" href="https://www.linkedin.com/in/nousathali-it" target="_blank" rel="noopener"><span><small>LinkedIn</small><strong>linkedin.com/in/nousathali-it</strong></span><span aria-hidden="true">↗</span></a>
+    <div class="row"><span><small>Email</small><strong>nousath24@hotmail.com</strong></span><button type="button" data-copy="nousath24@hotmail.com">Copy</button></div>
+    <div class="row"><span><small>Phone and WhatsApp</small><strong>+971 50 318 7350</strong></span><button type="button" data-copy="+971503187350">Copy</button></div>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Nousath Ali</span><span>Dubai, United Arab Emirates</span></div></footer>
+
+<script>
+{
+const C={red:'var(--red)',blue:'var(--blue)',amber:'var(--amber)',green:'var(--green)'};
+const stops=[
+  {y:'2012',name:'Ezlink Broadband',place:'Tamil Nadu',c:C.amber},
+  {y:'2013',name:'KIARA Enterprise',place:'Kuala Lumpur',c:C.green},
+  {y:'2015',name:'Etisalat (e&)',place:'Sharjah · Dubai',c:C.blue},
+  {y:'2024',name:'Chinese Palace Group',place:'Dubai · 60+ branches',c:C.red,now:true}
+];
+const skills=[
+  {t:'Networking',c:C.blue,i:['LAN / WAN','Wi-Fi planning','VLANs','MikroTik RouterOS','GPON / FTTH','ONT / CPE','Ubiquiti P2P links','CAT6 & fiber cabling']},
+  {t:'ELV & CCTV',c:C.red,i:['IP cameras','DVR / NVR','Hik-Connect monitoring','Retention checks','Digital signage','IPTV','PABX & IP phones','Biometrics & door alarms']},
+  {t:'Retail & F&B tech',c:C.amber,i:['POS terminals','KOT / KDS','Kitchen printers','Manager PCs','Opening readiness','Go-live handover']},
+  {t:'Systems & support',c:C.green,i:['Windows deployment','Microsoft 365','Dynamics 365 BC','CMMS ticketing','Backup & recovery','Malware removal']},
+  {t:'Projects & fit-out',c:C.blue,i:['Site surveys','Contractor coordination','Rack & device placement','Test checklists','Documentation']},
+  {t:'Apps & automation',c:C.red,i:['React','Node.js / Express','SQLite','Docker','PowerShell','Linux','Home Assistant','ESP32 IoT','n8n alerts']}
+];
+const jobs=[
+  {w:'Aug 2024 – now',t:'IT Infrastructure & ELV Support Engineer',o:'Chinese Palace Group, multi-brand restaurants',p:'Dubai, UAE',c:C.red,b:[
+    'Own day-to-day IT, network, CCTV, POS and signage support for 60+ branches across the UAE and head office, on site and remote.',
+    'Delivered IT and ELV readiness for 20+ new openings and renovations: internet, network, racks, CCTV/NVR, POS/KOT/KDS, signage, printers, testing and handover.',
+    'Led technology delivery for Din Tai Fung outlets: Al Zahia and Dubai Festival City completed, Yas Mall Abu Dhabi in progress.',
+    'Coordinate vendors, fit-out contractors and operations so every branch is technology-ready before opening day.',
+    'Designed and built Branch IT Control, the in-house system the IT team now uses for branches, assets, faults, handovers and weekly CCTV reviews.']},
+  {w:'Apr 2015 – Sep 2024',t:'Telecom Field Engineer',o:'Etisalat (e&)',p:'Sharjah and Dubai, UAE',c:C.blue,b:[
+    'Installed, commissioned and troubleshot GPON/FTTH services: ONT, routers, switches, IPTV, telephony, PABX and patch panels.',
+    'Installed, tested and rectified fiber optic and CAT6 structured cabling.',
+    'Deployed Ubiquiti wireless links, solar-powered IP cameras and CCTV with DVR/NVR configuration.',
+    'Dedicated support for VIP customers, from fault diagnosis to closure.']},
+  {w:'Dec 2013 – Feb 2015',t:'Desktop Support Executive',o:'KIARA Enterprise Sdn Bhd',p:'Kuala Lumpur, Malaysia',c:C.green,b:[
+    'Supported desktops and laptops at head office and 6 remote branches, including preventive maintenance.',
+    'Configured printers, scanners and IP phones; maintained CCTV; handled backups, data recovery and malware removal.']},
+  {w:'Mar 2012 – Oct 2013',t:'Service Engineer',o:'Ezlink Wireless Broadband & e-Service Center',p:'Tamil Nadu, India',c:C.amber,b:[
+    'Installed wireless and fiber broadband at client sites, deployed Windows and Linux, and gave first-level desktop support.']}
+];
+const pics={
+  tool:'<rect x="40" y="20" width="220" height="110" rx="8" fill="#0e1116"/><circle cx="56" cy="34" r="4" fill="#e6261f"/><circle cx="70" cy="34" r="4" fill="#ffb400"/><circle cx="84" cy="34" r="4" fill="#00a05a"/>'+['Checking adapter','Testing gateway','Renewing IP','DNS lookup'].map((t,i)=>`<text x="56" y="${60+i*18}" font-size="12" fill="#a7b0bd" font-family="monospace">${t}</text><text x="240" y="${60+i*18}" font-size="12" text-anchor="end" fill="#25c27a" font-family="monospace">OK</text>`).join(''),
+  home:'<path d="M150 26 L226 84 H74 Z" fill="var(--red)"/><rect x="92" y="82" width="116" height="52" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><rect x="138" y="100" width="24" height="34" fill="var(--blue)"/><rect x="104" y="94" width="22" height="18" fill="var(--amber)"/><rect x="174" y="94" width="22" height="18" fill="var(--amber)" opacity=".35"/><circle cx="240" cy="46" r="14" fill="var(--green)"/><path d="M234 46 l4 4 l8 -8" stroke="#fff" stroke-width="3" fill="none"/>',
+  app:'<rect x="30" y="22" width="240" height="106" rx="8" fill="var(--bg)" stroke="var(--line)"/><rect x="30" y="22" width="56" height="106" rx="8" fill="var(--red)"/><rect x="100" y="36" width="70" height="30" rx="5" fill="var(--soft)"/><rect x="180" y="36" width="76" height="30" rx="5" fill="var(--soft)"/><text x="108" y="57" font-size="15" font-weight="800" fill="var(--ink)">60+</text><text x="188" y="57" font-size="15" font-weight="800" fill="var(--green)">98%</text>'+[0,1,2].map(i=>`<rect x="100" y="${78+i*15}" width="156" height="9" rx="4" fill="var(--soft)"/><rect x="100" y="${78+i*15}" width="${[120,90,140][i]}" height="9" rx="4" fill="var(--blue)" opacity=".7"/>`).join(''),
+  roster:[...Array(21)].map((_,i)=>`<rect x="${40+(i%7)*32}" y="${28+Math.floor(i/7)*34}" width="26" height="26" rx="5" fill="${[3,10,17].includes(i)?'var(--amber)':i%7===6?'var(--line)':'var(--green)'}" opacity="${i%7===6?1:.85}"/>`).join(''),
+  lab:[0,1,2,3].map(i=>`<rect x="80" y="${22+i*27}" width="140" height="21" rx="3" fill="var(--ink)"/><circle cx="96" cy="${32+i*27}" r="4" fill="${i==2?'var(--amber)':'var(--green)'}"/>${[0,1,2,3,4].map(j=>`<rect x="${140+j*14}" y="${28+i*27}" width="9" height="8" rx="1" fill="var(--bg)" opacity=".5"/>`).join('')}`).join(''),
+  iot:'<rect x="105" y="40" width="90" height="70" rx="6" fill="var(--blue)"/><rect x="125" y="56" width="50" height="38" rx="3" fill="var(--ink)"/>'+[0,1,2,3,4,5].map(i=>`<rect x="${112+i*13}" y="32" width="5" height="9" fill="var(--mute)"/><rect x="${112+i*13}" y="109" width="5" height="9" fill="var(--mute)"/>`).join('')+'<path d="M200 60 q22 15 0 30 M214 50 q36 25 0 50" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>'
+};
+const projects=[
+  {k:'app',t:'Branch IT Control',d:'A complete IT control system I built from scratch for a 60+ branch restaurant group: branch pages with network setup, one asset register, handover and pullout documents, fault log, tasks and daily reports, and a weekly CCTV review across 50+ NVRs. Role-based access with per-user permissions, hashed passwords and secure sessions.',s:'React · Node.js · SQLite · Docker'},
+  {k:'roster',t:'IT attendance & roster app',d:'Attendance, rosters, public holidays, week-off balances and a manager approval workflow for the IT team.',s:'Web app'},
+  {k:'tool',t:'Network fix tool',d:'A one-click Windows tool that checks a PC network step by step, applies safe fixes, re-tests and saves a report. Built for faster first-line support at branches.',s:'PowerShell'},
+  {k:'lab',t:'Linux home server lab',d:'My own server running 24/7 with Docker and Portainer, Tailscale VPN, Immich, Jellyfin, uptime monitoring and my self-hosted apps.',s:'Linux · Docker · Tailscale'},
+  {k:'home',t:'Home automation',d:'Home Assistant dashboard with a floor plan, smart plugs and lights, and Telegram alerts from n8n when a service goes down.',s:'Home Assistant · n8n'},
+  {k:'iot',t:'ESP32 IoT prototypes',d:'ESP32 boards with sensors, OLED displays and relays, wired into Home Assistant for small smart-home jobs.',s:'ESP32 · ESPHome'}
+];
+
+document.getElementById('skillGrid').innerHTML=skills.map(s=>`<div class="sk" style="--c:${s.c}"><h3>${s.t}</h3><div class="tags">${s.i.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job" style="--c:${j.c}"><div><div class="when">${j.w}</div><div class="where"><i></i>${j.p}</div></div><div><h3>${j.t}</h3><p class="org">${j.o}</p><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+document.getElementById('pj').innerHTML=projects.map(p=>`<article class="pj"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${pics[p.k]}</svg><div><h3>${p.t}</h3><p>${p.d}</p><span class="stack-tag">${p.s}</span></div></article>`).join('');
+
+const s=document.getElementById('route');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const v=W<600;let o='';
+  if(!v){
+    const L=40,R=W-60,top=H*.36,low=H*.66;
+    const xs=stops.map((_,i)=>L+(R-L)*[0,.2,.45,1][i]);
+    const ys=[low,low,top,top];
+    const seg=(a,b,c)=>{const dy=ys[b]-ys[a],x2=xs[b]-Math.abs(dy);return `<path d="M${xs[a]} ${ys[a]} L${Math.max(xs[a],x2-Math.abs(dy)*0)} ${ys[a]} ${dy?`L${xs[b]} ${ys[b]}`:`L${xs[b]} ${ys[b]}`}" stroke="${c}" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`};
+    o+=`<path d="M${xs[0]} ${low} H${xs[1]}" stroke="${stops[0].c}" stroke-width="14" stroke-linecap="round"/>`;
+    o+=`<path d="M${xs[1]} ${low} H${xs[2]-(low-top)} L${xs[2]} ${top}" stroke="${stops[1].c}" stroke-width="14" fill="none" stroke-linejoin="round"/>`;
+    o+=`<path d="M${xs[2]} ${top} H${xs[3]}" stroke="${stops[2].c}" stroke-width="14" fill="none"/>`;
+    const bx=xs[3];
+    o+=`<path d="M${xs[3]-(xs[3]-xs[2])*.18} ${top} H${xs[3]}" stroke="${stops[3].c}" stroke-width="14" stroke-linecap="round"/>`;
+    stops.forEach((st,i)=>{
+      const x=xs[i],y=ys[i],up=y===top,anchor=i===3?'end':'start',tx=i===3?x+12:x-12;
+      if(st.now)o+=`<circle class="ping" cx="${x}" cy="${y}" r="11" fill="${st.c}"/>`;
+      o+=`<circle cx="${x}" cy="${y}" r="${st.now?15:12}" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/>`;
+      const ly=up?y-46:y+42;
+      o+=`<text x="${tx}" y="${up?ly-22:ly}" font-size="14" font-weight="600" fill="${st.c}" text-anchor="${anchor}">${st.now?st.y+' – today':st.y}</text>`;
+      o+=`<text x="${tx}" y="${up?ly:ly+22}" font-size="${st.now?20:17}" font-weight="800" fill="var(--ink)" text-anchor="${anchor}">${st.name}</text>`;
+      o+=`<text x="${tx}" y="${up?ly+20:ly+42}" font-size="14" fill="var(--mute)" text-anchor="${anchor}">${st.place}</text>`;
+    });
+  }else{
+    const x=34,T=24,B=H-40;
+    const ys=stops.map((_,i)=>T+(B-T)*[0,.27,.55,1][i]);
+    stops.forEach((st,i)=>{if(i<3)o+=`<path d="M${x} ${ys[i]} V${ys[i+1]}" stroke="${st.c}" stroke-width="12" stroke-linecap="round"/>`});
+    stops.forEach((st,i)=>{
+      const y=ys[i];
+      if(st.now)o+=`<circle class="ping" cx="${x}" cy="${y}" r="11" fill="${st.c}"/>`;
+      o+=`<circle cx="${x}" cy="${y}" r="${st.now?14:11}" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/>`;
+      o+=`<text x="${x+30}" y="${y-14}" font-size="14" font-weight="600" fill="${st.c}">${st.now?st.y+' – today':st.y}</text><text x="${x+30}" y="${y+8}" font-size="18" font-weight="800" fill="var(--ink)">${st.name}</text><text x="${x+30}" y="${y+28}" font-size="14" fill="var(--mute)">${st.place}</text>`;
+    });
+  }
+  s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select text'}
+  setTimeout(()=>b.textContent='Copy',1800);
+}));
+}
+</script>
+</body>
+</html>
