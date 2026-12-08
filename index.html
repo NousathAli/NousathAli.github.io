@@ -47,6 +47,19 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12
 .links a:hover{color:var(--ink)}
 .links a:hover::after{transform:scaleX(1)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.pend{position:relative;overflow:hidden;min-height:max(520px,calc(100svh - 58px));border-bottom:1px solid var(--line);user-select:none;-webkit-user-select:none}
+.pend .ly{position:absolute;inset:0;display:grid;place-items:center;padding:0 max(5vw,16px) 70px;pointer-events:none}
+.say{font-size:clamp(46px,9.2vw,148px);font-weight:800;line-height:.98;letter-spacing:-.045em;text-align:center;max-width:11ch;text-wrap:balance}
+.say em{font-style:normal;color:var(--c)}
+.rig{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.plug{pointer-events:auto;cursor:grab;touch-action:none}
+.plug:active{cursor:grabbing}
+.pend-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding:16px max(5vw,16px) 22px;font-size:15px;color:var(--mute)}
+.pend-foot .me{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600}
+.pend-foot img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 25%;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--red)}
+.pend-foot .hint{font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:600px){.pend{min-height:max(480px,calc(100svh - 96px))}.say{font-size:13.5vw}.pend-foot{justify-content:center;text-align:center}.pend-foot .hint,.pend-foot .role-s{display:none}}
 .hero{padding-bottom:0}
 .hero-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 48px;align-items:end}
 .who{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px)}
@@ -160,9 +173,35 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;p
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="#top"><i></i>Nousath Ali</a>
+  <a class="logo" href="#intro"><i></i>Nousath Ali</a>
   <span class="links"><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></span>
 </div></nav>
+
+<section class="pend" id="intro" aria-label="What I do">
+  <p class="sr">Need a network? Need CCTV? Need the POS online? Need a new branch live? Consider it done.</p>
+  <div class="ly" id="lyA" aria-hidden="true"><p class="say"></p></div>
+  <div class="ly" id="lyB" aria-hidden="true"><p class="say"></p></div>
+  <svg class="rig" id="rig" aria-hidden="true">
+    <line id="cable" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/>
+    <g class="plug" id="plug">
+      <path d="M-8 -6 H8 L12 30 H-12 Z" fill="var(--blue)"/>
+      <path d="M-6 4 H6 M-7 12 H7 M-8 20 H8" stroke="color-mix(in srgb,var(--bg) 35%,transparent)" stroke-width="2"/>
+      <rect x="-25" y="28" width="50" height="62" rx="5" fill="color-mix(in srgb,var(--blue) 12%,var(--bg))" stroke="color-mix(in srgb,var(--ink) 45%,transparent)" stroke-width="2"/>
+      <g stroke-width="2.4" stroke-linecap="round">
+        <path d="M-17.5 38 V66" stroke="#f08a24"/><path d="M-12.5 38 V66" stroke="#f08a24" stroke-dasharray="3 3"/>
+        <path d="M-7.5 38 V66" stroke="#1faa59"/><path d="M-2.5 38 V66" stroke="#2f6fe0"/>
+        <path d="M2.5 38 V66" stroke="#2f6fe0" stroke-dasharray="3 3"/><path d="M7.5 38 V66" stroke="#1faa59" stroke-dasharray="3 3"/>
+        <path d="M12.5 38 V66" stroke="#8a5a32"/><path d="M17.5 38 V66" stroke="#8a5a32" stroke-dasharray="3 3"/>
+      </g>
+      <path d="M-17.5 74 V86 M-12.5 74 V86 M-7.5 74 V86 M-2.5 74 V86 M2.5 74 V86 M7.5 74 V86 M12.5 74 V86 M17.5 74 V86" stroke="#d6a419" stroke-width="2.6"/>
+      <path d="M-11 28 L-14 14 H14 L11 28" fill="none" stroke="color-mix(in srgb,var(--ink) 45%,transparent)" stroke-width="2"/>
+    </g>
+  </svg>
+  <div class="pend-foot">
+    <a class="me" href="#top"><img src="photo.jpg" alt="" width="34" height="34"><span>Nousath Ali<span class="role-s"> · IT Infrastructure &amp; ELV Engineer, Dubai</span> ↓</span></a>
+    <span class="hint">Networks · CCTV · POS · Branch rollouts — grab the plug</span>
+  </div>
+</section>
 
 <header class="band hero" id="top"><div class="wrap">
   <div class="hero-top">
@@ -350,10 +389,12 @@ const draw=()=>{
     stops.forEach((st,i)=>{const y=ys[i];o+=station(x,y,st,i)+`<g class="lbl" style="animation-delay:${.45+i*.55}s"><text x="${x+28}" y="${y-14}" font-size="14" font-weight="600" fill="${st.c}">${st.now?st.y+' – today':st.y}</text><text x="${x+28}" y="${y+8}" font-size="18" font-weight="800" fill="var(--ink)">${st.name}</text><text x="${x+28}" y="${y+28}" font-size="14" fill="var(--mute)">${st.place}</text></g>`});
   }
   o+=`<path id="full" d="${full}" fill="none" stroke="none"/><circle class="packet" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"><animateMotion dur="6s" begin="2.6s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#full"/></animateMotion></circle>`;
-  if(first){s.classList.add('anim');setTimeout(()=>s.classList.remove('anim'),3200);first=false}
+  if(first&&seen){s.classList.add('anim');setTimeout(()=>s.classList.remove('anim'),3200);first=false}
   s.innerHTML=o;
 };
+let seen=false;
 const ro=new ResizeObserver(draw);ro.observe(s);
+new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){seen=true;ob.disconnect();draw()}},{threshold:.25}).observe(s);
 
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{
@@ -368,6 +409,84 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select text'}
   setTimeout(()=>b.textContent='Copy',1800);
 }));
+}
+</script>
+<script>
+/* Pendulum intro: an Ethernet cable swings across the headline; everything the cable has
+   swept past shows the next line. Own physics, energy-held swing, drag the plug to play. */
+{
+const sec=document.getElementById('intro'),rig=document.getElementById('rig'),cable=document.getElementById('cable'),plug=document.getElementById('plug');
+const lay=[document.getElementById('lyA'),document.getElementById('lyB')],says=lay.map(l=>l.querySelector('.say'));
+const L=['Need a <em style="--c:var(--blue)">network?</em>','Need <em style="--c:var(--red)">CCTV?</em>','Need the POS <em style="--c:var(--amber)">online?</em>','Need a new branch <em style="--c:var(--green)">live?</em>','Consider it <em style="--c:var(--red)">done.</em>'];
+const seq=[0,1,2,3,4,4];
+let k=0,side=-1;                     // side: which side the cable last fully rested on
+let W,H,px,py,len,thC,amp,omega2;
+let th=0,w=0,drag=null,last=0,run=true;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const show=()=>{says[0].innerHTML=L[seq[k]];says[1].innerHTML=L[seq[(k+1)%seq.length]]};
+const measure=()=>{
+  W=sec.clientWidth;H=sec.clientHeight;
+  px=W/2;py=-H*(W<600?.55:.85);len=(H-py)*(W<600?.78:.8);
+  let hw=0,top=H;
+  const keep=says[0].innerHTML;
+  L.forEach(t=>{says[0].innerHTML=t;const r=says[0].getBoundingClientRect(),o=sec.getBoundingClientRect();
+    hw=Math.max(hw,Math.max(px-(r.left-o.left),r.right-o.left-px));top=Math.min(top,r.top-o.top)});
+  says[0].innerHTML=keep;
+  thC=Math.atan2(hw+24,top-py);          // angle where the cable clears the widest line
+  amp=Math.min(thC+.16,1.15);
+  if(W>=600)len=Math.max(top-py+40,Math.min(len,(W/2-10)/Math.sin(amp)));   // keep the plug near the screen edge at full swing
+  const T=W<600?2.6:3.1;omega2=(2*Math.PI/T)**2;
+  if(!run||still)th=-amp;
+};
+const clip=(el,s)=>{                    // keep the half-plane on side s of the cable line
+  const B=9000,dx=Math.sin(th),dy=Math.cos(th),nx=dx===0&&dy===0?1:Math.cos(th)*s,ny=-Math.sin(th)*s;
+  const a=[px-dx*B,py-dy*B],b=[px+dx*B,py+dy*B];
+  const p=[a,b,[b[0]+nx*B,b[1]+ny*B],[a[0]+nx*B,a[1]+ny*B]];
+  el.style.clipPath=`polygon(${p.map(q=>q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px').join(',')})`;
+};
+const render=()=>{
+  const bx=px+len*Math.sin(th),by=py+len*Math.cos(th);
+  cable.setAttribute('x1',px);cable.setAttribute('y1',py);cable.setAttribute('x2',bx);cable.setAttribute('y2',by);
+  plug.setAttribute('transform',`translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${(-th*180/Math.PI).toFixed(2)}) scale(${W<600?.85:1})`);
+  // the side the cable came from has been swept: it shows the next line (layer B)
+  clip(lay[0],-side);clip(lay[1],side);
+};
+const flip=()=>{k=(k+1)%seq.length;show()};
+const step=t=>{
+  const dt=Math.min(.033,(t-(last||t))/1000);last=t;
+  if(!drag){
+    const E=.5*w*w+omega2*(1-Math.cos(th)),E0=omega2*(1-Math.cos(amp));
+    const a=-omega2*Math.sin(th)+1.4*(1-E/E0)*w;
+    w+=a*dt;th+=w*dt;
+    if(Math.abs(w)<.02&&Math.abs(th)<.02)w=.4;   // never come to rest dead centre
+  }
+  if(side<0&&th>thC){side=1;flip()}else if(side>0&&th<-thC){side=-1;flip()}
+  render();
+  if(run)requestAnimationFrame(step);
+};
+
+plug.addEventListener('pointerdown',e=>{
+  try{plug.setPointerCapture(e.pointerId)}catch(_){}drag={t:performance.now(),th};e.preventDefault();
+});
+plug.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const o=sec.getBoundingClientRect(),n=Math.max(-1.3,Math.min(1.3,Math.atan2(e.clientX-o.left-px,e.clientY-o.top-py)));
+  const now=performance.now(),dt=Math.max(.008,(now-drag.t)/1000);
+  w=w*.5+((n-th)/dt)*.5;th=n;drag.t=now;
+  if(still)render();
+});
+const drop=()=>{if(drag){drag=null;w=Math.max(-6,Math.min(6,w))}};
+plug.addEventListener('pointerup',drop);plug.addEventListener('pointercancel',drop);
+
+new ResizeObserver(()=>{measure();render()}).observe(sec);
+k=seq.length-1;show();measure();th=-amp;          // open on "Consider it done." then start the story
+if(still){side=-1;render()}
+else{
+  new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;last=0;requestAnimationFrame(step)}run=v},{threshold:0}).observe(sec);
+  document.addEventListener('visibilitychange',()=>{last=0});
+  requestAnimationFrame(step);
+}
 }
 </script>
 </body>
